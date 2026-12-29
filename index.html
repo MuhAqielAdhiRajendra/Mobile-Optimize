@@ -34,6 +34,25 @@ nav a.main span{color:#3d3205}
 nav a.main:hover{background:#ffd04a}
 nav a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 nav a:not([href]){background:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);cursor:not-allowed}
+nav button{justify-self:start;padding:8px 2px;border:0;background:none;color:var(--krem);font:inherit;text-decoration:underline;text-decoration-color:var(--kuning);text-decoration-thickness:2px;text-underline-offset:6px;cursor:pointer}
+nav button:hover{color:var(--kuning)}
+nav button:focus-visible,dialog button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+dialog{width:min(680px,calc(100vw - 32px));max-width:none;max-height:min(760px,calc(100dvh - 48px));margin:auto;padding:0;border:0;border-radius:6px;background:var(--gelap);color:var(--krem);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(6,9,11,.72)}
+.kepala{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 28px;border-bottom:1px solid rgba(255,255,255,.14)}
+.kepala h2{margin:0;font-size:26px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.kepala button{flex:none;padding:9px 18px;border:0;border-radius:6px;background:var(--tombol);color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.kepala button:hover{background:#2e3840}
+.isi{overflow-y:auto;overscroll-behavior:contain;padding:24px 28px 32px;scrollbar-color:#47545d transparent}
+.isi section+section{margin-top:36px;padding-top:28px;border-top:1px solid rgba(255,255,255,.14)}
+.isi h3{margin:0;font-size:24px;line-height:1.25;font-weight:800;color:var(--kuning)}
+.isi time{display:block;color:var(--redup);font-size:15px}
+.isi h4{margin:22px 0 8px;font-size:17px;font-weight:700}
+.isi ul{margin:0;padding-left:20px}
+.isi li{max-width:62ch}
+.isi li+li{margin-top:8px}
+.isi li::marker{color:var(--merah)}
 .gambar{position:relative;overflow:hidden}
 .gambar svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 /* Dua lampu merah menyala bergantian, seperti di perlintasan */
@@ -45,6 +64,8 @@ nav a:not([href]){background:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2
   .panel{justify-content:flex-start;gap:24px;padding:36px 22px 30px}
   h1{font-size:36px}
   header p{margin-top:8px}
+  .kepala{padding:16px 20px}
+  .isi{padding:20px 20px 28px}
 }
 @media(max-height:480px) and (min-width:560px){
   body{grid-template-columns:minmax(300px,48vw) 1fr;grid-template-rows:none}
@@ -55,6 +76,9 @@ nav a:not([href]){background:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2
   nav{gap:8px}
   nav a{padding:8px 16px 9px}
   nav a b{font-size:17px}
+  nav button{padding:4px 2px}
+  .kepala{padding:10px 20px}
+  .isi{padding:16px 20px 24px}
 }
 @media(prefers-reduced-motion:reduce){#lampu{animation:none;opacity:0}nav a{transition:none}}
 </style>
@@ -68,12 +92,61 @@ nav a:not([href]){background:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2
   <nav aria-label="Tautan">
     <a class="main" href="https://pjlslopsimulator.pages.dev/"><b>Main di browser</b><span>pjlslopsimulator.pages.dev - game v1.2</span></a>
     <a id="gdrive"><b>Download game kualitas penuh (PC)</b><span>drive.google.com - game v1.2</span></a>
+    <button type="button" id="bukalog">Lihat perubahan di v1.2</button>
   </nav>
 </main>
+
+<!-- ============ CHANGELOG ============
+     Versi baru: salin satu blok <section> ... </section>, tempel di atas blok yang lama, lalu ganti isinya.
+     Jangan lupa ganti nomor versi di tombol "Lihat perubahan" dan di dua tautan di atas. -->
+<dialog id="changelog" aria-labelledby="judullog">
+  <div class="kepala"><h2 id="judullog">Changelog</h2><button type="button" id="tutuplog">Tutup</button></div>
+  <div class="isi" tabindex="-1">
+
+    <section>
+      <h3>Versi 1.2</h3>
+      <time datetime="2026-12-30">30 Desember 2026</time>
+      <h4>Baru</h4>
+      <ul>
+        <li>Sepuluh bunyi sirine palang baru: Wantech x LEN, Safetran, ArtIndo x Siemens S-80, Siemens 2, Palang parkir, Wantech sederhana, Altpro x LEN, KAB, Nippon, dan Alkmaar. Pilih di Pengaturan, bagian Suara. Lampu palang berkedip mengikuti iramanya.</li>
+        <li>Dua kereta bisa berpapasan tepat di perlintasan.</li>
+        <li>Kendaraan bisa tertabrak kereta kalau palang tidak ditutup.</li>
+        <li>Saklar lampu di dalam pos bisa ditekan. Kalau hari mulai gelap saat dinas, nyalakan sendiri lampunya.</li>
+        <li>Warga yang terkena karet gelang sekarang bisa marah.</li>
+        <li>Tukang bakso membawa HT.</li>
+        <li>Nomor versi tampil di menu utama.</li>
+      </ul>
+      <h4>Diubah</h4>
+      <ul>
+        <li>Jarak rem darurat kereta 1,5 kali lebih panjang. Kereta tercepat butuh sekitar 350 meter untuk berhenti.</li>
+        <li>Pejalan kaki menunggu di depan rel saat kereta sudah dekat.</li>
+        <li>Sirine lama dua nada cepat, genta besi cepat, dan sirine mengayun dihapus.</li>
+      </ul>
+      <h4>Diperbaiki</h4>
+      <ul>
+        <li>Suara sirine, HT, dan telepon tidak lagi mengecil saat kereta lewat.</li>
+        <li>Keras suara sirine tetap sama saat pemain menoleh atau berjalan.</li>
+        <li>Kereta yang sudah lewat langsung tercentang di papan jadwal.</li>
+        <li>Selang-seling merah putih di palang tidak terputus lagi di sambungannya.</li>
+      </ul>
+    </section>
+
+  </div>
+</dialog>
 <script>
   if (LINK_GDRIVE.trim()) {
     const a = document.getElementById('gdrive');
     a.href = LINK_GDRIVE.trim();
+  }
+  // Changelog: dibuka lewat tombol atau alamat yang diakhiri #changelog
+  {
+    const d = document.getElementById('changelog'), buka = () => { if (!d.open) d.showModal(); };
+    document.getElementById('bukalog').onclick = buka;
+    document.getElementById('tutuplog').onclick = () => d.close();
+    d.onclick = e => { if (e.target === d) d.close(); };
+    d.onclose = () => { if (location.hash === '#changelog') history.replaceState(null, '', location.pathname + location.search); };
+    const cek = () => { if (location.hash === '#changelog') buka(); };
+    addEventListener('hashchange', cek); cek();
   }
 </script>
 <!-- Gambar latar dari dalam game (jangan diubah) -->
