@@ -3,8 +3,7 @@
 Eksperimen supaya [PJL Slop Simulator](https://olkimolly.github.io/pjlslopsimulator/) buatan **olkimolly** lebih stabil di HP kelas bawah. Bukan versi resmi.
 
 - `hp-ringan/`: tempelan untuk paket ringan resmi. Isinya kabut di ujung jalan, bahan lebih murah, serta pilihan Batas FPS dan Anti-aliasing di Pengaturan.
-- `build-ulang/`: percobaan kompresi aset dan LOD untuk versi PC.
-- `PRD.md`: target, hasil ukur di HP asli, dan langkah berikutnya.
+- `PRD.md`: target, hasil ukur di HP asli, dan langkah berikutnya. Bagian 9 khusus HP; bagian lain mencatat versi PC, yang kodenya tidak ada di sini.
 
 ## Menjalankan
 
