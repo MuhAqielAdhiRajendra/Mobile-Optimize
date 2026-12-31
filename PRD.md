@@ -1,6 +1,6 @@
 # PRD: PJL Slop Simulator versi ringan dan mobile
 
-Status: sedang dikerjakan, status terakhir di bagian 9.2 (HP) dan 8 (PC). Keputusan: tetap web. Tanggal: 31 Desember 2026. Dasar: v1.3 (`PJLSlopSimulator-v1.3.html`).
+Status: sedang dikerjakan, status terakhir di bagian 9.3 (HP) dan 8 (PC). Keputusan: tetap web. Tanggal: 31 Desember 2026. Dasar: v1.3 (`PJLSlopSimulator-v1.3.html`).
 
 ## 1. Tujuan
 
@@ -187,7 +187,7 @@ Skrip uji ada di `build-ulang/uji/`. Ukur FPS satu per satu, jangan paralel. Ver
 
 - `PJLSlopSimulator-v1.3.html` adalah versi kualitas penuh untuk PC. Versi web resmi (`pjlslopsimulator.pages.dev`) punya paket ringan 34 MB untuk HP. Pekerjaan HP sekarang memakai paket ringan itu, di `hp-ringan/`. `build-ulang/hp.html` tidak dilanjutkan.
 - Target: HP entry level (itel milik pengguna, sekarang belasan FPS) stabil 25-30 FPS dengan gambar tetap jelas. Diperbarui di 9.2: FPS rata lebih penting, 20 FPS stabil diterima sebagai cadangan.
-- Izin: game ini tidak mencantumkan lisensi. MIT di halaman Kredit hanya untuk Three.js; suara petugas CC BY-NC. `hp-ringan/` hanya salinan lokal, jangan dibagikan sebelum ada izin olkimolly.
+- Izin: game ini tidak mencantumkan lisensi. MIT di halaman Kredit hanya untuk Three.js; suara petugas CC BY-NC. `hp-ringan/asal/` hanya salinan lokal dan tidak diunggah.
 - vivo X70 Pro (Mali-G77), `build-ulang/hp.html`: 36,8 FPS selama 5 detik, lalu waktu per frame naik dari 74,8 ke 166,2 ms dalam sekitar satu menit. Versi resmi ringan sekitar 40 FPS menurut pengguna.
 - Adegan sama di GPU Intel, HP kita dibanding resmi ringan: 648x294 tanpa MSAA dan 1.008 perintah gambar, dibanding 1322x600 MSAA 4x dan 660 perintah; waktu per frame sama (21,7 dan 21,3 ms).
 - Versi resmi sudah menurunkan mutu otomatis di bawah 28 FPS (resolusi sampai 54%, `UJI.hemat.ambang` sampai 3).
@@ -218,11 +218,18 @@ Skrip uji ada di `build-ulang/uji/`. Ukur FPS satu per satu, jangan paralel. Ver
 - Lulus di laptop: `uji-main.py`, `uji-kabut.py`, `uji-hitam.py`, `uji-fps.py`, `uji-gambar.py` (malam). **Belum diuji di HP asli.**
 - Uji butuh ruang: drive C laptop hampir penuh dan sempat membuat game gagal dimuat ("Failed to fetch"). Setel `TEMP` dan `TMP` ke `D:\pjlsimulator\uji-sementara\temp` sebelum menjalankan uji.
 
-- Halaman main publik: `index.html` di repo Mobile-Optimize (GitHub Pages). Kode dan aset diambil dari server resmi, lalu `ringan.js` ditempel di browser; aset tidak diunggah. Uji: `uji-halaman.py` (butuh internet). `?ukur` hanya jalan lewat `server.js`.
+### 9.3 Halaman publik dan langkah berikutnya (1 Januari 2027)
+
+- Main: https://muhaqieladhirajendra.github.io/Mobile-Optimize/ . Repo publik `MuhAqielAdhiRajendra/Mobile-Optimize` (fork dari olkimolly), branch `main`, hanya versi HP. Versi PC (`build-ulang/`) tetap di laptop.
+- Cara kerja: `index.html` mengambil kode dan aset dari `pjlslopsimulator.pages.dev`, lalu `hp-ringan/ringan.js` ditempel di browser. Aset asli tidak diunggah. Setiap push ke `main` langsung mengubah halaman publik.
+- Risiko: kalau olkimolly memperbarui kode, tempelan bisa tidak cocok. Halaman lalu menampilkan tautan ke versi resmi, dan `ringan.js` perlu disesuaikan.
+- `?ukur` hanya jalan lewat `server.js` di laptop (`npm run hp`).
+- Lulus `uji-halaman.py` di alamat publik dengan HP tiruan. **Belum diuji di itel dan vivo asli.**
 
 **Urutan saat lanjut:**
 
-1. Main di itel lewat `http://<alamat laptop>:8360/`, tutup, buka lagi, lalu jalankan `/?ukur` dan baca `hp-ringan/hasil/*.json`. Ulangi di vivo.
-2. Bila itel belum rata di 20 FPS, pilih pangkasan berikutnya dari `hematPersen` HP asli.
-3. Cek apakah bahan kusam masih cukup bagus menurut pengguna.
-4. Minta izin olkimolly sebelum `hp-ringan/` dibagikan.
+1. Main di itel dan vivo lewat halaman publik (Batas FPS Otomatis, Anti-aliasing Mati, Tampilkan FPS nyala), tutup, lalu buka lagi. Catat FPS-nya.
+2. Untuk ukuran rinci, jalankan `npm run hp` di `hp-ringan` dan buka `/?ukur`, lalu baca `hp-ringan/hasil/*.json`.
+3. Bila itel belum rata di 20 FPS, pilih pangkasan berikutnya dari `hematPersen` HP asli.
+4. Cek apakah bahan kusam masih cukup bagus menurut pengguna.
+5. Kabari olkimolly sebelum halaman ini disebar luas.
