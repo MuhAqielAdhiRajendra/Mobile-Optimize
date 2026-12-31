@@ -218,6 +218,8 @@ Skrip uji ada di `build-ulang/uji/`. Ukur FPS satu per satu, jangan paralel. Ver
 - Lulus di laptop: `uji-main.py`, `uji-kabut.py`, `uji-hitam.py`, `uji-fps.py`, `uji-gambar.py` (malam). **Belum diuji di HP asli.**
 - Uji butuh ruang: drive C laptop hampir penuh dan sempat membuat game gagal dimuat ("Failed to fetch"). Setel `TEMP` dan `TMP` ke `D:\pjlsimulator\uji-sementara\temp` sebelum menjalankan uji.
 
+- Halaman main publik: `index.html` di repo Mobile-Optimize (GitHub Pages). Kode dan aset diambil dari server resmi, lalu `ringan.js` ditempel di browser; aset tidak diunggah. Uji: `uji-halaman.py` (butuh internet). `?ukur` hanya jalan lewat `server.js`.
+
 **Urutan saat lanjut:**
 
 1. Main di itel lewat `http://<alamat laptop>:8360/`, tutup, buka lagi, lalu jalankan `/?ukur` dan baca `hp-ringan/hasil/*.json`. Ulangi di vivo.

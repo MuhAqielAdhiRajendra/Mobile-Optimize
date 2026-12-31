@@ -2,7 +2,9 @@
 
 Modifikasi tidak resmi dari **PJL Slop Simulator** buatan **[olkimolly](https://github.com/olkimolly)**, game simulasi penjaga perlintasan kereta. Fokusnya satu: FPS yang lebih stabil di HP entry level, dengan gambar yang tetap jelas.
 
-**Mau main gamenya? Buka versi resminya: [pjlslopsimulator.pages.dev](https://pjlslopsimulator.pages.dev/)**
+**[Main versi optimasi HP](https://muhaqieladhirajendra.github.io/Mobile-Optimize/)** (unduh sekitar 34 MB) atau **[main versi resmi](https://pjlslopsimulator.pages.dev/)**
+
+Halaman versi optimasi mengambil kode dan aset langsung dari server resmi olkimolly, lalu menempelkan optimasinya di browser. Kalau game resminya diperbarui dan tempelannya tidak cocok lagi, halaman itu akan mengarahkan ke versi resmi.
 
 ## Disklaimer
 
@@ -59,7 +61,9 @@ Di itel, beberapa percobaan memangkas waktu per frame sebesar ini:
 
 **Saran untuk HP entry level:** Mutu gambar Ringan, Batas FPS Otomatis, Anti-aliasing Mati. Kalau tepi benda terlalu bergerigi, coba 2x.
 
-## Menjalankan sendiri
+## Menjalankan sendiri di laptop
+
+Hanya perlu kalau mau mengubah kode atau memakai alat ukur.
 
 Perlu Node.js 20.11 ke atas dan salinan paket ringan resmi di `hp-ringan/asal/`, dengan berkas `assets/index-DgpOG44F.js`. Versi lain ditolak karena tempelannya harus cocok persis.
 
@@ -85,7 +89,7 @@ Buka alamat yang tampil dari HP di Wi-Fi yang sama.
 - `hp-ringan/uji-*.py`: uji otomatis dengan Playwright.
 - `hp-ringan/hasil/`: hasil ukur dari HP asli.
 - `PRD.md`: catatan target, hasil, dan langkah berikutnya. Bagian 9 khusus HP.
-- `index.html`: halaman tautan asli milik olkimolly, tidak diubah.
+- `index.html`: halaman main versi optimasi. Halaman tautan asli olkimolly ada di riwayat commit.
 
 ## Kredit
 
