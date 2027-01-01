@@ -222,11 +222,14 @@ Skrip uji ada di `build-ulang/uji/`. Ukur FPS satu per satu, jangan paralel. Ver
 
 - Main: https://muhaqieladhirajendra.github.io/Mobile-Optimize/ . Repo publik `MuhAqielAdhiRajendra/Mobile-Optimize` (fork dari olkimolly), branch `main`, hanya versi HP. Versi PC (`build-ulang/`) tetap di laptop.
 - Cara kerja: `index.html` mengambil kode dan aset dari `pjlslopsimulator.pages.dev`, lalu `hp-ringan/ringan.js` ditempel di browser. Aset asli tidak diunggah. Setiap push ke `main` langsung mengubah halaman publik.
-- Risiko: kalau olkimolly memperbarui kode, tempelan bisa tidak cocok. Halaman lalu menampilkan tautan ke versi resmi, dan `ringan.js` perlu disesuaikan.
+- Risiko: kalau olkimolly mengubah logika yang ditempel (bukan cuma nama variabel), tempelan bisa tidak cocok. Halaman lalu menampilkan tautan ke versi resmi, dan `ringan.js` perlu disesuaikan.
 - `?ukur` hanya jalan lewat `server.js` di laptop (`npm run hp`).
 - Lulus `uji-halaman.py` di alamat publik dengan HP tiruan. **Belum diuji di itel dan vivo asli.**
 
 - **1 Januari 2027, versi asli diperbarui** menjadi `index-Buijt-75.js` (11 berkas aset, 41 MB; tambahan anomali telepon, pocong, barisan, radio). Logika yang ditempel tidak berubah, hanya nama variabelnya. `ringan.js` kini mencari nama itu lewat `PENANDA`; di versi lama hasilnya sama persis dengan sebelumnya. Uji baru: `uji-anomali.py`.
+- Hasil uji versi baru di laptop: kabut, batas jalan, kereta, menu, pocong, barisan, dan radio lulus. `uji-fps.py` dan `uji-gambar.py` belum diulang di versi ini.
+- Belum terjawab: anomali telepon tidak muncul di uji otomatis (di kode resmi juga tidak), dan halaman crash sekali di `uji-aa.py` lalu lulus dua ulangan. Jumlah memori stabil dan setara versi resmi.
+- Kalau ada pembaruan lagi: jalankan `uji-halaman.py`. Bila gagal, pesan error menyebut tempelan atau penanda yang tidak cocok. Lalu perbarui `hp-ringan/asal/` dan changelog di README.
 
 **Urutan saat lanjut:**
 
