@@ -226,6 +226,8 @@ Skrip uji ada di `build-ulang/uji/`. Ukur FPS satu per satu, jangan paralel. Ver
 - `?ukur` hanya jalan lewat `server.js` di laptop (`npm run hp`).
 - Lulus `uji-halaman.py` di alamat publik dengan HP tiruan. **Belum diuji di itel dan vivo asli.**
 
+- **1 Januari 2027, versi asli diperbarui** menjadi `index-Buijt-75.js` (11 berkas aset, 41 MB; tambahan anomali telepon, pocong, barisan, radio). Logika yang ditempel tidak berubah, hanya nama variabelnya. `ringan.js` kini mencari nama itu lewat `PENANDA`; di versi lama hasilnya sama persis dengan sebelumnya. Uji baru: `uji-anomali.py`.
+
 **Urutan saat lanjut:**
 
 1. Main di itel dan vivo lewat halaman publik (Batas FPS Otomatis, Anti-aliasing Mati, Tampilkan FPS nyala), tutup, lalu buka lagi. Catat FPS-nya.

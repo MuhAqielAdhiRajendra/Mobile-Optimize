@@ -6,7 +6,7 @@ import { join, extname, sep } from 'node:path'
 import { ringan } from './ringan.js'
 const SINI = import.meta.dirname, ASAL = join(SINI, 'asal'), PORT = +process.env.PORT || 8360
 const JENIS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png' }
-const KODE = '/assets/index-DgpOG44F.js', ISI = await readFile(join(ASAL, KODE), 'utf8'), VERSI = { asli: ISI, panjang: ringan(ISI, false), '': ringan(ISI) }
+const KODE = '/' + (await readFile(join(ASAL, 'index.html'), 'utf8')).match(/assets\/index-[\w-]+\.js/)[0], ISI = await readFile(join(ASAL, KODE), 'utf8'), VERSI = { asli: ISI, panjang: ringan(ISI, false), '': ringan(ISI) }
 createServer(async (q, r) => {
   try {
     const u = new URL(q.url, 'http://x'), jalur = decodeURIComponent(u.pathname)

@@ -1,6 +1,29 @@
 // Tempelan untuk HP entry level di atas versi ringan resmi. Setiap potongan harus cocok persis, kalau tidak server berhenti.
+// Nama di kode resmi diacak ulang tiap versi. Tempelan di bawah memakai nama dari versi 31 Desember 2026; nama yang sekarang dicari lewat penanda ini.
+const PENANDA = [
+  [['Q', 'K'], /([\w$]+)=Object\.assign\(\{mutu:([\w$]+)\?0:2,/],
+  [['gq'], /var ([\w$]+)=\(\)=>\{[\w$]+\|\|localStorage\.setItem\(`pjl352`/],
+  [['_q'], /([\w$]+)\.toneMapping=0,\1\.shadowMap/],
+  [['lY', 'uY'], /([\w$]+)=1,([\w$]+)=\(\)=>\{[\w$]+\.mutu=/],
+  [['iW', 'cW'], /\$\{([\w$]+)\(`Tampilkan FPS`,([\w$]+)\(/],
+  [['aW'], /`Mutu gambar`,([\w$]+)\(/],
+  [['hh'], /var ([\w$]+)=\{alphahash_fragment:/],
+  [['U'], /new ([\w$]+);\1\.NAMES=/],
+  [['mi'], /u\.color=new ([\w$]+)\(new Uint8Array\(r\*t\)/],
+  [['b4'], /async function ([\w$]+)\(e,t\)\{e\.updateMatrixWorld\(!0\);let n=new Map,/],
+  [['d4'], /let s=e\.geometry,c=([\w$]+)\(e\.material\)/],
+  [['p4'], /let d=e\.isInstancedMesh&&([\w$]+)\(c\)/],
+]
 export function ringan(kode, potong = true) {
+  const nama = {}
+  for (const [lama, pola] of PENANDA) {
+    const m = kode.match(pola)
+    if (!m) throw Error(`penanda tidak ditemukan: ${lama}`)
+    lama.forEach((n, i) => nama[n] = m[i + 1])
+  }
+  const terjemah = s => s.replace(/(?<![\w$.])[A-Za-z_]\w*(?![\w$])/g, n => Object.hasOwn(nama, n) ? nama[n] : n)
   const ganti = (lama, baru, kali = 1) => {
+    lama = terjemah(lama); baru = terjemah(baru)
     const n = kode.split(lama).length - 1
     if (n !== kali) throw Error(`tempelan tidak cocok (${n}, seharusnya ${kali}): ${lama}`)
     kode = kode.replaceAll(lama, () => baru)

@@ -2,9 +2,31 @@
 
 Modifikasi tidak resmi dari **PJL Slop Simulator** buatan **[olkimolly](https://github.com/olkimolly)**, game simulasi penjaga perlintasan kereta. Fokusnya satu: FPS yang lebih stabil di HP entry level, dengan gambar yang tetap jelas.
 
-**[Main versi optimasi HP](https://muhaqieladhirajendra.github.io/Mobile-Optimize/)** (unduh sekitar 34 MB) atau **[main versi resmi](https://pjlslopsimulator.pages.dev/)**
+**[Main versi optimasi HP](https://muhaqieladhirajendra.github.io/Mobile-Optimize/)** (unduh sekitar 41 MB) atau **[main versi resmi](https://pjlslopsimulator.pages.dev/)**
 
 Halaman versi optimasi mengambil kode dan aset langsung dari server resmi olkimolly, lalu menempelkan optimasinya di browser. Kalau game resminya diperbarui dan tempelannya tidak cocok lagi, halaman itu akan mengarahkan ke versi resmi.
+
+## Changelog
+
+### 1 Januari 2027: disesuaikan dengan versi asli terbaru
+
+Penyesuaian ke versi asli:
+
+- Optimasi dipasang ulang di versi game terbaru dari olkimolly (`index-Buijt-75.js`, menggantikan `index-DgpOG44F.js`).
+- Isi baru dari olkimolly ikut terbawa, termasuk anomali malam: telepon dari pos sendiri, pocong di palang, barisan di sisi timur, dan radio yang menyala sendiri.
+- Paket ringan sekarang sekitar 41 MB (sebelumnya 34 MB), mengikuti versi asli.
+- Optimasi sekarang mencari sendiri nama variabel di kode game, jadi pembaruan kecil dari olkimolly tidak langsung membuatnya rusak.
+
+Yang dioptimasi:
+
+- Bahan polos digabung dan pantulan langit disederhanakan.
+- Ujung jalan ditutup kabut, dan benda di baliknya tidak digambar.
+- Batas FPS (Otomatis, 20, 30, 60) dan Anti-aliasing (Mati, 2x, 4x) di Pengaturan, langsung berlaku.
+- Mutu yang cocok diingat untuk pembukaan berikutnya.
+
+### 31 Desember 2026: versi pertama
+
+- Optimasi pertama di atas paket ringan resmi, dan pengukuran di itel A300+ serta vivo X70 Pro.
 
 ## Disklaimer
 
@@ -18,7 +40,7 @@ Niat saya sebenarnya cuma satu: ingin pemain dengan HP entry level juga bisa mai
 
 ## Apa yang membuatnya lebih ringan
 
-Dasarnya adalah paket ringan resmi (sekitar 34 MB), yang sudah punya penurun mutu otomatis buatan olkimolly. Di atasnya ditambahkan:
+Dasarnya adalah paket ringan resmi (sekitar 41 MB), yang sudah punya penurun mutu otomatis buatan olkimolly. Di atasnya ditambahkan:
 
 | Teknik | Penjelasan |
 |---|---|
@@ -47,7 +69,7 @@ Dasarnya adalah paket ringan resmi (sekitar 34 MB), yang sudah punya penurun mut
 
 Catatan:
 
-- Angka itel diambil **sebelum** Batas FPS, Anti-aliasing, dan kabut versi terakhir ditambahkan. Fitur itu baru lulus uji di laptop.
+- Semua angka diukur di versi game 31 Desember 2026. Angka itel diambil **sebelum** Batas FPS, Anti-aliasing, dan kabut versi terakhir ditambahkan. Fitur itu baru lulus uji di laptop.
 - FPS naik turun antar-percobaan, jadi anggap ini kisaran, bukan jaminan.
 - Kenapa susah: di itel yang menjadi batas adalah kemampuan GPU mengolah piksel. Mengurangi perintah gambar saja hampir tidak menaikkan FPS.
 
@@ -65,7 +87,7 @@ Di itel, beberapa percobaan memangkas waktu per frame sebesar ini:
 
 Hanya perlu kalau mau mengubah kode atau memakai alat ukur.
 
-Perlu Node.js 20.11 ke atas dan salinan paket ringan resmi di `hp-ringan/asal/`, dengan berkas `assets/index-DgpOG44F.js`. Versi lain ditolak karena tempelannya harus cocok persis.
+Perlu Node.js 20.11 ke atas dan salinan paket ringan resmi di `hp-ringan/asal/`, terakhir dicoba dengan `assets/index-Buijt-75.js`. Kalau kode resminya berubah terlalu banyak, server berhenti dan menyebut tempelan mana yang tidak cocok.
 
 ```
 cd hp-ringan

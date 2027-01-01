@@ -19,5 +19,5 @@ with sync_playwright() as p:
     g.wait_for_function('window.UJI&&!document.querySelector("#muat")',timeout=80000); cek('game termuat',True)
     g.evaluate("[...document.querySelectorAll('button')].find(b=>/Pengaturan/.test(b.textContent)).click()"); cek('menu Batas FPS dan Anti-aliasing ada',g.locator('[data-k=cap]').count()==4 and g.locator('[data-k=aa]').count()==3)
     g.evaluate('UJI.mulaiShift(0)'); g.wait_for_timeout(5000); g.screenshot(path=sys.argv[1]+'/halaman-main.png'); cek('dinas berjalan',g.evaluate('UJI.game.jalan'),g.evaluate('Math.round(UJI.fps)'))
-    D=[u for u in L if '/data/' in u]; cek('aset dari server resmi, paket ringan saja',len(D)==9 and all(u.startswith('https://pjlslopsimulator.pages.dev/data/isi-') for u in D),len(D))
+    D=[u for u in L if '/data/' in u]; cek('aset dari server resmi, paket ringan saja',D and all(u.startswith('https://pjlslopsimulator.pages.dev/data/isi-') for u in D),len(D))
     cek('tanpa error',not E,E[:3]); b.close()
